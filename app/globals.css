@@ -27,13 +27,18 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   background:
     linear-gradient(180deg, rgba(3, 4, 5, 0.85), var(--bg) 42%),
     var(--bg);
   color: var(--white);
   font-family: var(--sans);
-  overflow-x: hidden;
 }
 
 a {
@@ -59,8 +64,11 @@ a {
 }
 
 .site-shell {
+  max-width: 100vw;
   min-height: 100vh;
+  overflow-x: hidden;
   position: relative;
+  width: 100%;
 }
 
 .background {
@@ -466,6 +474,7 @@ a {
   align-items: center;
   display: flex;
   gap: 12px;
+  min-width: 0;
 }
 
 .brand-mark {
@@ -497,6 +506,7 @@ a {
 .brand small {
   display: block;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .brand b {
@@ -636,6 +646,7 @@ a {
   letter-spacing: 0.24em;
   margin-bottom: 18px;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .pulse-dot {
@@ -737,6 +748,8 @@ a {
   letter-spacing: 0.2em;
   padding: 10px 17px;
   text-transform: uppercase;
+  max-width: 100%;
+  white-space: normal;
 }
 
 .theme-pill::before {
@@ -795,6 +808,7 @@ a {
   letter-spacing: 0.12em;
   min-height: 50px;
   padding: 0 25px;
+  text-align: center;
   text-transform: uppercase;
   transition:
     box-shadow 0.25s var(--ease-soft),
@@ -856,6 +870,7 @@ a {
   border-radius: 30px;
   box-shadow: 0 0 90px rgba(61, 214, 198, 0.08), 0 32px 90px rgba(0, 0, 0, 0.72);
   max-width: 360px;
+  min-width: 0;
   padding: 14px;
   position: relative;
   will-change: transform;
@@ -1627,6 +1642,10 @@ a {
 .talenteno-search span {
   color: var(--muted);
   font-size: 13px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .talenteno-search b {
@@ -1732,6 +1751,7 @@ a {
   font-size: 9px;
   padding: 18px 14px;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .admin-stats b {
@@ -2582,10 +2602,49 @@ a {
 }
 
 @media (max-width: 680px) {
+  body,
+  .site-shell,
+  .nav,
+  .section,
+  .hero,
+  .case-list,
+  .case-row,
+  .case-copy,
+  .browser-frame,
+  .browser-body,
+  .contact-model,
+  .contact-stack,
+  .contact-card,
+  .inquiry-form,
+  .project-grid,
+  .project-card,
+  .process-section,
+  .process-line,
+  .process-item,
+  .milestone,
+  .talenteno-stage,
+  .talenteno-site,
+  .admin-preview {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .site-shell,
+  .section,
+  .case-list,
+  .case-row,
+  .browser-frame,
+  .contact-model,
+  .project-grid,
+  .process-section,
+  .talenteno-stage {
+    overflow-x: hidden;
+  }
+
   .nav {
     align-items: center;
-    gap: 16px;
-    padding: 18px 20px;
+    gap: 12px;
+    padding: 14px 14px;
   }
 
   .brand small,
@@ -2593,17 +2652,58 @@ a {
     display: none;
   }
 
+  .brand {
+    gap: 9px;
+  }
+
+  .brand b {
+    font-size: 13px;
+    letter-spacing: 0.16em;
+  }
+
   .nav-actions .hire-pill {
-    padding: 11px 16px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    padding: 10px 12px;
+  }
+
+  .section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .hero {
+    gap: 28px;
+    padding-left: 18px;
+    padding-right: 18px;
+    padding-top: 34px;
+  }
+
+  .hero::before {
+    left: 18px;
+    right: 18px;
+  }
+
+  .intro-kicker {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+  }
+
+  .theme-pill {
+    border-radius: 14px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    line-height: 1.45;
   }
 
   .hero h1 {
-    font-size: 2.64rem;
+    font-size: 2.42rem;
     line-height: 1.02;
+    overflow-wrap: anywhere;
   }
 
   .hero h1 span {
-    font-size: 2.64rem;
+    font-size: inherit;
   }
 
   .hero h2 {
@@ -2626,6 +2726,14 @@ a {
 
   .gold-button,
   .ghost-button {
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    padding: 0 18px;
+    width: 100%;
+  }
+
+  .text-link {
+    justify-content: center;
     width: 100%;
   }
 
@@ -2633,12 +2741,25 @@ a {
     display: none;
   }
 
+  .profile-card {
+    border-radius: 24px;
+    width: min(100%, 360px);
+  }
+
   .profile-ring {
     inset: -18px;
   }
 
+  .name-strip {
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+  }
+
   .section-label {
     font-size: 9px;
+    gap: 8px;
+    letter-spacing: 0.12em;
     line-height: 1.5;
   }
 
@@ -2648,6 +2769,7 @@ a {
 
   .section-title {
     font-size: 2.15rem;
+    overflow-wrap: anywhere;
   }
 
   .bio-card,
@@ -2671,9 +2793,64 @@ a {
     padding: 42px 22px;
   }
 
+  .case-list {
+    gap: 62px;
+  }
+
+  .case-row {
+    gap: 24px;
+  }
+
+  .browser-frame {
+    border-radius: 18px;
+    padding: 8px;
+  }
+
+  .browser-top small {
+    margin-left: 4px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .browser-body b,
+  .case-copy h3,
+  .project-card h3,
+  .timeline-item h3,
+  .education-card h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .case-copy p,
+  .project-card ul,
+  .timeline-item small,
+  .education-card small {
+    overflow-wrap: anywhere;
+  }
+
+  .case-copy .gold-button,
+  .case-copy .ghost-button {
+    width: 100%;
+  }
+
   .talenteno-hero {
     min-height: 390px;
     padding: 42px 22px;
+  }
+
+  .talenteno-search {
+    align-items: stretch;
+    border-radius: 18px;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .talenteno-search span {
+    white-space: normal;
+  }
+
+  .talenteno-search b {
+    align-self: flex-start;
   }
 
   .talenteno-cards {
@@ -2686,9 +2863,62 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .admin-sidebar {
+    gap: 8px;
+    padding: 22px;
+  }
+
+  .admin-main {
+    padding: 22px;
+  }
+
+  .admin-topline,
+  .admin-table p {
+    align-items: flex-start;
+    display: grid;
+    gap: 8px;
+  }
+
+  .admin-topline h3 {
+    font-size: 23px;
+  }
+
   .browser-body b,
   .case-copy h3 {
     font-size: 23px;
+  }
+
+  .process-line {
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  .process-dot {
+    display: none;
+  }
+
+  .process-copy em {
+    font-size: 28px;
+  }
+
+  .process-copy h3 {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-model .contact-card,
+  .inquiry-form {
+    border-radius: 18px;
+  }
+
+  .contact-card b {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .inquiry-form input,
+  .inquiry-form textarea {
+    width: 100%;
   }
 
   .form-grid,
@@ -2701,6 +2931,144 @@ a {
     align-items: flex-start;
     flex-direction: column;
     gap: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-mark {
+    height: 30px;
+    width: 30px;
+  }
+
+  .brand b {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+
+  .nav-actions .hire-pill {
+    padding-inline: 10px;
+  }
+
+  .hero h1 {
+    font-size: 2.08rem;
+  }
+
+  .hero h2 {
+    align-items: flex-start;
+    font-size: 0.98rem;
+  }
+
+  .hero-copy p,
+  .model-head p,
+  .service-card p,
+  .why-card p,
+  .bio-vision p,
+  .resume-download p,
+  .resume-sheet p,
+  .process-copy p {
+    font-size: 14px;
+  }
+
+  .section-title {
+    font-size: 1.86rem;
+  }
+
+  .section {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .hero {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .hero::before {
+    left: 12px;
+    right: 12px;
+  }
+
+  .bio-card,
+  .mini-panel,
+  .skill-panel,
+  .service-card,
+  .why-card,
+  .resume-download,
+  .resume-sheet,
+  .inquiry-form,
+  .timeline-item div,
+  .education-card,
+  .contact-card {
+    padding: 18px;
+  }
+
+  .profile-card {
+    padding: 10px;
+  }
+
+  .portrait {
+    border-radius: 18px;
+    bottom: 12px;
+    inset-inline: 12px;
+    top: 12px;
+  }
+
+  .available-pill {
+    font-size: 8px;
+    right: 9px;
+    top: 10px;
+  }
+
+  .name-strip {
+    bottom: 18px;
+    left: 18px;
+    padding: 12px 14px;
+    right: 18px;
+  }
+
+  .name-strip small {
+    letter-spacing: 0.08em;
+  }
+
+  .talenteno-hero h3 {
+    font-size: 1.72rem;
+  }
+
+  .case-copy h3 {
+    font-size: 1.55rem;
+  }
+
+  .case-copy p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .browser-body {
+    padding: 34px 16px;
+  }
+
+  .browser-body div span,
+  .tiny-tags span {
+    font-size: 7px;
+    letter-spacing: 0.05em;
+  }
+
+  .contact-model .contact-card,
+  .inquiry-form {
+    padding: 18px 12px;
+  }
+
+  .talenteno-cards {
+    bottom: 22px;
+  }
+
+  .talenteno-cards span,
+  .admin-sidebar span {
+    width: 100%;
+  }
+
+  .stats-band article {
+    min-height: 128px;
   }
 }
 
