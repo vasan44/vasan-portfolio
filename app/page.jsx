@@ -51,6 +51,7 @@ const projects = [
     description:
       "Created a modern Talenteno website frontend with landing sections, responsive layout, service highlights, candidate/company flow, and premium UI animation.",
     tags: ["Talent Platform", "Website UI", "Responsive"],
+    url: null,
   },
   {
     code: "002",
@@ -59,6 +60,7 @@ const projects = [
     description:
       "Designed a frontend admin panel view for Talenteno with dashboard cards, user management preview, job/application status blocks, analytics widgets, and clean navigation.",
     tags: ["Admin Panel", "Dashboard", "Frontend UI"],
+    url: null,
   },
   {
     code: "003",
@@ -67,6 +69,7 @@ const projects = [
     description:
       "Developed the official corporate website, built responsive service pages, improved UI/UX, and optimized mobile performance.",
     tags: ["Responsive UI", "Service Pages", "Performance"],
+    url: null,
   },
   {
     code: "004",
@@ -75,6 +78,7 @@ const projects = [
     description:
       "Built a modern solar energy company website to showcase products and services with clean responsive layouts and improved user experience.",
     tags: ["Solar Website", "Modern UI", "Mobile Ready"],
+    url: null,
   },
   {
     code: "005",
@@ -83,6 +87,16 @@ const projects = [
     description:
       "Used AI-assisted tools for UI/UX design, code generation, debugging, content creation, performance optimization, and scalable app delivery.",
     tags: ["AI Tools", "Debugging", "Scalable Apps"],
+    url: null,
+  },
+  {
+    code: "006",
+    type: "Corporate Engineering Website",
+    title: "Anbu Engineering Services Website",
+    description:
+      "Developed a modern responsive corporate website for Anbu Engineering Services with professional service presentation, project showcase sections, clean UI, mobile responsiveness, and a polished user experience.",
+    tags: ["Corporate Website", "Responsive UI", "Engineering Services", "Project Showcase"],
+    url: "https://anbuengineering.co.in/projects",
   },
 ];
 
@@ -564,66 +578,6 @@ export default function Home() {
         </article>
       </section>
 
-      <section className="section talenteno-section">
-        <SectionHeader
-          number="04"
-          label="Talenteno Build"
-          title="Talenteno Website & Admin Panel"
-        >
-          Frontend portfolio preview for the Talenteno website and admin panel,
-          added as requested with Vasan&apos;s MERN and responsive UI skill set.
-        </SectionHeader>
-        <div className="talenteno-stage">
-          <article className="talenteno-site">
-            <div className="browser-top">
-              <span />
-              <span />
-              <span />
-              <small>talenteno.in</small>
-            </div>
-            <div className="talenteno-hero">
-              <p>Talent Platform</p>
-              <h3>Find Talent. Build Teams. Scale Careers.</h3>
-              <div className="talenteno-search">
-                <span>Search candidates, jobs, skills...</span>
-                <b>Explore</b>
-              </div>
-              <div className="talenteno-cards">
-                <span>Candidate Profiles</span>
-                <span>Company Hiring</span>
-                <span>Skill Matching</span>
-              </div>
-            </div>
-          </article>
-          <article className="admin-preview">
-            <div className="admin-sidebar">
-              <b>Talenteno</b>
-              <span>Dashboard</span>
-              <span>Users</span>
-              <span>Jobs</span>
-              <span>Applications</span>
-            </div>
-            <div className="admin-main">
-              <div className="admin-topline">
-                <h3>Admin Panel</h3>
-                <small>Frontend View</small>
-              </div>
-              <div className="admin-stats">
-                <span><b>128</b>Candidates</span>
-                <span><b>42</b>Companies</span>
-                <span><b>86%</b>Active Jobs</span>
-              </div>
-              <div className="admin-table">
-                <p><b>Recent Applications</b><small>Live UI Preview</small></p>
-                <i />
-                <i />
-                <i />
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <section id="projects" className="section case-section">
         <div className="case-head">
           <div>
@@ -664,7 +618,18 @@ export default function Home() {
                     <span key={tag}>{tag}</span>
                   ))}
                 </div>
-                <a className="ghost-button compact" href="#contact">Discuss Project →</a>
+                {project.url ? (
+                  <a
+                    className="gold-button compact"
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View Live Website ↗
+                  </a>
+                ) : (
+                  <a className="ghost-button compact" href="#contact">Discuss Project →</a>
+                )}
               </div>
             </article>
           ))}

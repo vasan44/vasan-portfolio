@@ -2490,20 +2490,23 @@ a {
 @media (max-width: 920px) {
   .hero,
   .split,
-  .project-grid,
-  .education-grid,
   .contact-grid,
   .bio-grid,
-  .skill-matrix,
-  .service-grid,
-  .stats-band,
   .talenteno-stage,
   .case-head,
   .case-row,
-  .why-grid,
   .resume-layout,
   .contact-model {
     grid-template-columns: 1fr;
+  }
+
+  .skill-matrix,
+  .service-grid,
+  .why-grid,
+  .education-grid,
+  .stats-band,
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero {
@@ -2528,6 +2531,10 @@ a {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .bio-vision {
+    grid-column: auto;
+  }
+
   .section {
     padding-bottom: 70px;
     padding-top: 70px;
@@ -2541,10 +2548,6 @@ a {
 
   .quick-grid {
     grid-template-columns: 1fr;
-  }
-
-  .bio-vision {
-    grid-column: auto;
   }
 
   .case-flip .browser-frame {
@@ -2712,11 +2715,12 @@ a {
   }
 
   .hero-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .hero-stats span {
     min-height: auto;
+    padding: 12px;
   }
 
   .hero-actions {
@@ -2788,6 +2792,10 @@ a {
     font-size: 38px;
   }
 
+  .stats-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .browser-body {
     min-height: 280px;
     padding: 42px 22px;
@@ -2834,8 +2842,8 @@ a {
   }
 
   .talenteno-hero {
-    min-height: 390px;
-    padding: 42px 22px;
+    min-height: 460px;
+    padding: 42px 22px 100px;
   }
 
   .talenteno-search {
@@ -2858,14 +2866,19 @@ a {
     right: 22px;
   }
 
-  .admin-sidebar,
   .admin-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .admin-sidebar {
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    padding: 22px;
+    padding: 18px;
+  }
+
+  .admin-sidebar b {
+    width: 100%;
   }
 
   .admin-main {
@@ -2889,8 +2902,9 @@ a {
   }
 
   .process-line {
-    margin-left: 0;
-    padding-left: 0;
+    border-left: 1px solid rgba(226, 184, 87, 0.2);
+    margin-left: 16px;
+    padding-left: 22px;
   }
 
   .process-dot {
