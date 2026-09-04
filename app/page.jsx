@@ -51,7 +51,7 @@ const projects = [
     description:
       "Created a modern Talenteno website frontend with landing sections, responsive layout, service highlights, candidate/company flow, and premium UI animation.",
     tags: ["Talent Platform", "Website UI", "Responsive"],
-    url: null,
+    url: "https://talenttino.athenas.co.in/ergon/frontend/index.php",
   },
   {
     code: "002",
@@ -69,7 +69,7 @@ const projects = [
     description:
       "Developed the official corporate website, built responsive service pages, improved UI/UX, and optimized mobile performance.",
     tags: ["Responsive UI", "Service Pages", "Performance"],
-    url: null,
+    url: "https://athenas.co.in/",
   },
   {
     code: "004",

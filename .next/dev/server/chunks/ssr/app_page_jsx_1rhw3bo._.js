@@ -110,7 +110,7 @@ const projects = [
             "Website UI",
             "Responsive"
         ],
-        url: null
+        url: "https://talenttino.athenas.co.in/ergon/frontend/index.php"
     },
     {
         code: "002",
@@ -134,7 +134,7 @@ const projects = [
             "Service Pages",
             "Performance"
         ],
-        url: null
+        url: "https://athenas.co.in/"
     },
     {
         code: "004",
